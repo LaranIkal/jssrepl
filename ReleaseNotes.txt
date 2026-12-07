@@ -1,0 +1,10 @@
+
+==>>> 2026/December/05 --- Version 1.0 - Update
+  - Updated GraalVM to work with JDK 25 latest release, update Java libraries
+  - Pom fixed to have GraalVM new standard js only, instead of js-community
+
+==>>> 2026/November/05 --- Version 1.0 INITIAL RELEASE
+
+
+
+

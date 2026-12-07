@@ -3,8 +3,8 @@
 
 // Read CSV file using JDB and print content to screen.
 
-const DriverManager = Java.type("java.sql.DriverManager")
-const System = Java.type("java.lang.System")
+var DriverManager = Java.type("java.sql.DriverManager")
+var System = Java.type("java.lang.System")
 
 load('config.jss')
 

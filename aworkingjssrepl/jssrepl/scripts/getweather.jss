@@ -15,6 +15,7 @@ function GetRESTResponse() {
   return(response)
 }
 
+print("Using Java classes to read from https://weatherapi-com.p.rapidapi.com REST-API:")
 var restResponse = GetRESTResponse()
 print("Response Status: " + restResponse.statusCode())
 print(JSON.stringify(JSON.parse(restResponse.body()), null, 2))

@@ -8,11 +8,11 @@ This guide tells you how to have a working `jssrepl` on Linux and Windows:
 
 | Item | Requirement |
 |---|---|
-| JDK | GraalVM Community JDK 25(https://www.graalvm.org/), minimum version **graalvm-community-25.4.4.1.1+1.1** |
+| JDK | GraalVM Community JDK 25(https://www.graalvm.org/), minimum version **graalvm-community-25.6.5.1+2.1** |
 | Files | Files and folders in directory `jssrepl/aworkingjssrepl` |
 | Disk space | About 500 MB for the JDK, plus a few MB for jssrepl |
 
-> **Note.** jssrepl needs GraalVM JDK 25(graalvm-community-25.4.4.1.1+1.1) or newer, so older JDKs will not work.
+> **Note.** jssrepl needs GraalVM JDK 25(graalvm-community-25.6.5.1+2.1) or newer, so older JDKs will not work.
 To run jssrepl, you also may use other JDK than GraalVM, like: https://adoptium.net/ JDK 25
 
 ---
@@ -24,7 +24,7 @@ Download GraalVM Community from the official pages:
 - Download page: <https://www.graalvm.org/downloads/>
 - All releases: <https://github.com/graalvm/graalvm-ce-builds/releases>
 
-Choose the build for your operating system and CPU architecture, version **25.4.4.1.1+1.1 or newer**. The exact file names depend on the release, so check the asset list on the release page.
+Choose the build for your operating system and CPU architecture, version **25.6.5.1+2.1 or newer**. The exact file names depend on the release, so check the asset list on the release page.
 
 ### Linux
 
@@ -76,7 +76,7 @@ java -version
 
 The output must mention **GraalVM** and version **25**. If it shows another Java version, your `PATH` is picking up a different JDK. Make sure `$JAVA_HOME/bin` (Linux) or `%JAVA_HOME%\bin` (Windows) comes first in `PATH`.
 
-> **Note.** Windows - We have seen some companies block editing the environment variables, if so, after next step, rename folder from graalvm-community-25.4.4.1.1+1.1 to graalvmjdk25, keeping path names simpler, so you will have:
+> **Note.** Windows - We have seen some companies block editing the environment variables, if so, after next step, rename folder from graalvm-community-25.6.5.1+2.1 to graalvmjdk25, keeping path names simpler, so you will have:
 
 C:\Apps\graalvmjdk25
 

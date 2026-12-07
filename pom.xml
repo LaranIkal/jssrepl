@@ -9,13 +9,15 @@
   <packaging>jar</packaging>
 
   <properties>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- Aligned with graalvm-community-jdk-25 (25.0.4.1). Bump to whatever
          is newest on Maven Central if you like:
          https://mvnrepository.com/artifact/org.graalvm.polyglot/js-community -->
-    <graal.version>25.0.4.1</graal.version>
-    <jline.version>3.30.15</jline.version>
+    <graal.version>25.6.5.1</graal.version>
+    <!-- JLine 4.x is a major version over 3.x: test terminal init, history and
+         line editing. Fallback if anything breaks: 3.30.18 -->
+    <jline.version>4.7.1</jline.version>
   </properties>
 
   <dependencies>
@@ -40,15 +42,17 @@
          https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support -->
     <dependency>
       <groupId>org.graalvm.polyglot</groupId>
-      <artifactId>js-community</artifactId>
+      <artifactId>js</artifactId>
       <version>${graal.version}</version>
       <type>pom</type>
+      <!--
       <exclusions>
         <exclusion>
           <groupId>org.graalvm.truffle</groupId>
           <artifactId>truffle-runtime</artifactId>
         </exclusion>
       </exclusions>
+      -->
     </dependency>
 
     <!-- Line editing for the REPL: cursor movement, custom history recall.
@@ -71,7 +75,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.13.0</version>
+        <version>3.16.0</version>
       </plugin>
 
       <!-- Produces a self-contained jssrepl.jar with all dependencies.
@@ -92,7 +96,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>
-        <version>3.5.1</version>
+        <version>3.6.2</version>
         <executions>
           <execution>
             <phase>package</phase>
@@ -117,9 +121,14 @@
                 <filter>
                   <artifact>*:*:*:*</artifact>
                   <excludes>
+                    <exclude>module-info.class</exclude>
+                    <exclude>META-INF/versions/*/module-info.class</exclude>
                     <exclude>META-INF/*.SF</exclude>
                     <exclude>META-INF/*.DSA</exclude>
                     <exclude>META-INF/*.RSA</exclude>
+                    <exclude>META-INF/MANIFEST.MF</exclude>
+                    <exclude>META-INF/LICENSE.md</exclude>
+                    <exclude>META-INF/NOTICE.md</exclude>
                   </excludes>
                 </filter>
               </filters>
